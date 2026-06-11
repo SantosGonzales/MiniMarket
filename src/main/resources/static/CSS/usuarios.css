@@ -1,0 +1,137 @@
+/* CONTENIDO */
+
+.content-box{
+    background: #252a34;
+    border-radius: 25px;
+    padding: 30px;
+    margin-top: 25px;
+    box-shadow: 0 0 15px rgba(0,0,0,.15);
+}
+
+/* TABLA */
+
+.table{
+    margin-bottom: 0;
+}
+
+.table thead{
+    background: #1e222b;
+}
+
+.table thead th{
+    color: #d6d6d6;
+    border: none;
+    padding: 18px;
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.table tbody tr{
+    background: #2d3440;
+    transition: .3s;
+}
+
+.table tbody tr:hover{
+    background: #383f4d;
+}
+
+.table tbody td{
+    color: #e4e4e4;
+    border-color: #3d4452;
+    padding: 18px;
+    vertical-align: middle;
+}
+
+/* BADGES */
+
+.badge-admin{
+    background: #2563eb;
+}
+
+.badge-user{
+    background: #6b7280;
+}
+
+.badge-active{
+    background: #198754;
+}
+
+.badge-inactive{
+    background: #dc3545;
+}
+
+.badge{
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+}
+
+/* BOTONES ACCIONES */
+
+.btn-action{
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    border: none;
+    color: white;
+}
+
+.btn-edit{
+    background: #0d6efd;
+}
+
+.btn-delete{
+    background: #dc3545;
+}
+
+/* MODAL */
+
+.modal-content{
+    background: #2d3440;
+    border-radius: 20px;
+    border: none;
+}
+
+.modal-header,
+.modal-footer{
+    border-color: #444;
+}
+
+.modal-title{
+    color: white;
+}
+
+.form-label{
+    color: #d1d5db;
+}
+
+.form-control,
+.form-select{
+    background: #1f242d;
+    border: 1px solid #3d4452;
+    color: white;
+    border-radius: 12px;
+    height: 48px;
+}
+
+.form-control:focus,
+.form-select:focus{
+    background: #1f242d;
+    color: white;
+    border-color: #6c757d;
+    box-shadow: none;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+    .content-box{
+        padding: 15px;
+    }
+
+    .table{
+        min-width: 800px;
+    }
+
+}

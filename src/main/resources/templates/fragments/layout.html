@@ -1,0 +1,294 @@
+<div xmlns:th="http://www.thymeleaf.org">
+
+    <!-- SIDEBAR -->
+    <div th:fragment="sidebar"
+         class="sidebar p-3 border-end border-dark"
+         id="sidebar">
+
+        <div class="text-center mb-5">
+
+            <i class="bi bi-shop text-light fs-1"></i>
+
+            <h3 class="text-white fw-bold mt-2">
+                MiniMarket
+            </h3>
+
+            <small class="text-gray">
+                Sistema Administrativo
+            </small>
+
+        </div>
+
+        <ul class="nav flex-column gap-2 menu">
+
+            <!-- DASHBOARD -->
+            <li class="nav-item"
+                th:if="${permiso != null and permiso.dashboard}">
+
+                <a th:href="@{/dashboard}" class="nav-link p-3">
+                    <i class="bi bi-grid-fill me-2"></i>
+                    Dashboard
+                </a>
+
+            </li>
+
+            <!-- USUARIOS -->
+            <li class="nav-item"
+                th:if="${permiso != null and permiso.usuarios}">
+
+                <a th:href="@{/usuarios/listar}" class="nav-link p-3">
+                    <i class="bi bi-people-fill me-2"></i>
+                    Usuarios
+                </a>
+
+            </li>
+
+
+            <!-- PERFILES -->
+
+            <li class="nav-item"
+                th:if="${permiso != null and permiso.perfiles}">
+
+                <a th:href="@{/perfiles/listar}"
+                   class="nav-link active p-3">
+
+                    <i class="bi bi-person-badge-fill me-2"></i>
+                    Perfiles
+
+                </a>
+
+            </li>
+
+            <!-- CATEGORIAS -->
+            <li class="nav-item"
+                th:if="${permiso != null and permiso.categorias}">
+
+                <a th:href="@{/categorias/listar}" class="nav-link p-3">
+                    <i class="bi bi-tags-fill me-2"></i>
+                    Categorías
+                </a>
+
+            </li>
+
+            <!-- PRODUCTOS -->
+            <li class="nav-item"
+                th:if="${permiso != null and permiso.productos}">
+
+                <a th:href="@{/productos/listar}" class="nav-link p-3">
+                    <i class="bi bi-box-seam-fill me-2"></i>
+                    Productos
+                </a>
+
+            </li>
+
+            <!-- CLIENTES -->
+            <li class="nav-item">
+
+                <a th:href="@{/clientes/listar}"
+                   class="nav-link p-3">
+
+                    <i class="bi bi-person-vcard-fill me-2"></i>
+                    Clientes
+
+                </a>
+
+            </li>
+
+            <!-- VENTAS -->
+
+            <li class="nav-item">
+                <a th:href="@{/ventas/listar}"
+                   class="nav-link p-3">
+
+                    <i class="bi bi-cart-check-fill me-2"></i>
+                    Ventas
+
+                </a>
+            </li>
+
+
+        </ul>
+
+    </div>
+
+    <!-- TOPBAR -->
+
+    <div th:fragment="topbar(titulo, subtitulo, boton)">
+
+        <div class="bg-card border-custom rounded-4 p-3 mb-4
+                        d-flex justify-content-between
+                        align-items-center flex-wrap gap-3">
+
+            <div class="d-flex align-items-center gap-3">
+
+                <button class="btn btn-dark rounded-3"
+                        id="toggleBtn">
+
+                    <i class="bi bi-list fs-5"></i>
+
+                </button>
+
+                <div>
+
+                    <h4 class="text-white fw-bold mb-0"
+                        th:text="${titulo}">
+                    </h4>
+
+                    <small class="text-gray"
+                           th:text="${subtitulo}">
+                    </small>
+
+                </div>
+
+            </div>
+
+            <div class="d-flex align-items-center gap-3 ms-auto">
+
+                <!-- BOTON DINAMICO -->
+                <div th:replace="${boton}"></div>
+
+                <!-- LOGOUT -->
+
+                <form th:action="@{/logout}" method="post">
+
+                    <button type="submit"
+                            class="btn btn-danger rounded-3">
+
+                        <i class="bi bi-box-arrow-right me-1"></i>
+                        Cerrar Sesión
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- BOTON DASHBOARD -->
+    <div th:fragment="btnDashboard">
+
+        <button class="btn btn-secondary rounded-3 px-4">
+
+            <i class="bi bi-person-circle"></i>
+            Bienvenido
+
+        </button>
+
+    </div>
+
+    <!-- BOTON CATEGORIA -->
+    <div th:fragment="btnCategoria">
+
+        <button class="btn btn-secondary"
+                onclick="nuevaCategoria()"
+                data-bs-toggle="modal"
+                data-bs-target="#modalCategoria">
+
+            <i class="bi bi-plus-circle"></i>
+            Nueva Categoría
+
+        </button>
+
+    </div>
+
+    <!-- BOTON PERFIL -->
+    <div th:fragment="btnPerfil">
+
+        <button class="btn btn-secondary"
+                onclick="nuevoPerfil()"
+                data-bs-toggle="modal"
+                data-bs-target="#modalPerfil">
+
+            <i class="bi bi-plus-circle"></i>
+            Nuevo Perfil
+
+        </button>
+
+    </div>
+
+    <!-- BOTON PRODUCTO -->
+    <div th:fragment="btnProducto">
+
+        <button class="btn btn-secondary"
+                data-bs-toggle="modal"
+                data-bs-target="#modalProducto">
+
+            <i class="bi bi-plus-circle"></i>
+            Nuevo Producto
+
+        </button>
+
+    </div>
+
+    <!-- BOTON Usuario -->
+    <div th:fragment="btnUsuario">
+
+        <button class="btn btn-secondary"
+                onclick="nuevoUsuario()"
+                data-bs-toggle="modal"
+                data-bs-target="#modalUsuario">
+
+            <i class="bi bi-plus-circle"></i>
+            Nuevo Usuario
+
+        </button>
+
+    </div>
+
+    <!-- BOTON CLIENTE -->
+    <div th:fragment="btnCliente">
+
+        <button class="btn btn-secondary"
+                onclick="nuevoCliente()"
+                data-bs-toggle="modal"
+                data-bs-target="#modalCliente">
+
+            <i class="bi bi-plus-circle"></i>
+            Nuevo Cliente
+
+        </button>
+
+    </div>
+
+    <!-- BOTON VENTA -->
+    <div th:fragment="btnVenta">
+
+        <button
+                class="btn btn-secondary"
+                onclick="nuevaVenta()"
+                data-bs-toggle="modal"
+                data-bs-target="#modalVenta">
+
+            <i class="bi bi-plus-circle"></i>
+            Nueva Venta
+
+        </button>
+
+    </div>
+
+
+    <!-- FRAGMENTO SCRIPTS -->
+    <div th:fragment="scripts">
+
+        <!-- Bootstrap JS -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+        <!-- SIDEBAR SCRIPT -->
+        <script th:src="@{/js/sidebar.js}"></script>
+
+        <!-- SweetAlert2 -->
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+        <!-- ALERTAS GLOBALES -->
+        <script th:src="@{/js/alerts.js}"></script>
+
+    </div>
+
+</div>
+
+
+
+

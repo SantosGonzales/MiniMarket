@@ -1,0 +1,236 @@
+/* TABLA */
+
+.table{
+    border-collapse: separate;
+    border-spacing: 0 10px;
+}
+
+.table thead th{
+    border: none;
+    color: #9ca3af;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.table tbody tr{
+    background: #1f242d;
+    border-radius: 16px;
+}
+
+.table tbody td{
+    vertical-align: middle;
+    border-top: none;
+    border-bottom: none;
+    padding: 16px;
+}
+
+/* MODAL */
+
+.modal-content{
+    background: #2d3440;
+    border-radius: 20px;
+    border: none;
+}
+
+.modal-header,
+.modal-footer{
+    border-color: #444;
+}
+
+.modal-title{
+    color: white;
+}
+
+.form-label{
+    color: #d1d5db;
+}
+
+.form-control,
+.form-select{
+    background: #1f242d;
+    border: 1px solid #3d4452;
+    color: white;
+    border-radius: 12px;
+    height: 48px;
+}
+
+.form-control:focus,
+.form-select:focus{
+    background: #1f242d;
+    color: white;
+    border-color: #6c757d;
+    box-shadow: none;
+}
+
+.form-control::placeholder{
+    color: #9ca3af;
+}
+
+.form-select option{
+    background: #1f242d;
+    color: white;
+}
+
+/* ===== INPUT FILE ===== */
+
+.input-dark{
+    background: #1f242d !important;
+    border: 1px solid #3d4452 !important;
+    color: white !important;
+}
+
+.input-dark::file-selector-button{
+    background: #343a46;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    margin-right: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* ===== CONTENEDORES SCROLL ===== */
+
+.preview-galeria,
+.galeria-guardadas{
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 14px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    width: 100%;
+    padding: 10px 2px;
+    scroll-behavior: smooth;
+}
+
+/* ===== SCROLL ===== */
+
+.preview-galeria::-webkit-scrollbar,
+.galeria-guardadas::-webkit-scrollbar{
+    height: 6px;
+}
+
+.preview-galeria::-webkit-scrollbar-thumb,
+.galeria-guardadas::-webkit-scrollbar-thumb{
+    background: #4b5563;
+    border-radius: 20px;
+}
+
+.preview-galeria::-webkit-scrollbar-track,
+.galeria-guardadas::-webkit-scrollbar-track{
+    background: #1f242d;
+    border-radius: 20px;
+}
+
+/* ===== ITEMS ===== */
+
+.preview-item,
+.imagen-guardada{
+    position: relative;
+    flex: 0 0 auto;
+    transition: 0.2s ease;
+}
+
+.preview-item:hover,
+.imagen-guardada:hover{
+    transform: translateY(-2px);
+}
+
+/* ===== IMAGENES ===== */
+
+.preview-item img,
+.imagen-guardada img{
+    width: 115px;
+    height: 115px;
+    object-fit: cover;
+    border-radius: 14px;
+    border: 2px solid #3d4452;
+    background: #1f242d;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.30);
+    transition: 0.2s ease;
+}
+
+.preview-item img:hover,
+.imagen-guardada img:hover{
+    transform: scale(1.03);
+}
+
+/* ===== BOTON ELIMINAR PREVIEW ===== */
+
+.btn-remove-preview{
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    width: 24px;
+    height: 24px;
+    border: none;
+    border-radius: 50%;
+    background: #dc3545;
+    color: white;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: 0.2s ease;
+    z-index: 5;
+    padding: 0;
+}
+
+.btn-remove-preview:hover{
+    transform: scale(1.08);
+    background: #bb2d3b;
+}
+
+/* ===== BOTON ELIMINAR BD ===== */
+
+.btn-eliminar-img{
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    padding: 0;
+    border: none;
+    background: #dc3545;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: 0.2s ease;
+    z-index: 5;
+    text-decoration: none;
+    font-size: 11px;
+}
+
+.btn-eliminar-img:hover{
+    transform: scale(1.08);
+    background: #bb2d3b;
+    color: white;
+}
+
+/* ===== TITULOS ===== */
+
+.text-info{
+    font-weight: 600;
+}
+
+.text-warning{
+    font-weight: 600;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 768px){
+
+    .preview-item img,
+    .imagen-guardada img{
+        width: 90px;
+        height: 90px;
+    }
+
+
+
+}

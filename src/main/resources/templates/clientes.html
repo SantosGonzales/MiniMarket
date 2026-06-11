@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Clientes - MiniMarket
+    </title>
+
+    <!-- Bootstrap -->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- CSS GENERAL -->
+
+    <link rel="stylesheet"
+          th:href="@{/css/dashboard.css}">
+
+    <!-- CSS CLIENTES -->
+
+    <link rel="stylesheet"
+          th:href="@{/css/clientes.css}">
+
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<div th:replace="fragments/layout :: sidebar"></div>
+
+<!-- MAIN -->
+
+<div class="main p-4" id="main">
+
+    <!-- TOPBAR -->
+
+    <div th:replace="~{fragments/layout :: topbar(
+        'Gestión de Clientes',
+        'Administración de clientes del sistema',
+        ~{fragments/layout :: btnCliente}
+    )}">
+    </div>
+
+    <!-- TABLA -->
+
+    <div class="bg-card border-custom rounded-4 p-4 table-container">
+
+        <div class="table-responsive">
+
+            <table class="table table-dark align-middle table-hover">
+
+                <thead>
+
+                <tr>
+
+                    <th>ID</th>
+                    <th>Cliente</th>
+                    <th>Tipo Doc.</th>
+                    <th>N° Documento</th>
+                    <th>Teléfono</th>
+                    <th>Correo</th>
+                    <th>Estado</th>
+                    <th class="text-center">
+                        Acciones
+                    </th>
+
+                </tr>
+
+                </thead>
+
+                <tbody>
+
+                <tr th:each="c : ${clientes}">
+
+                    <td th:text="${c.id}"></td>
+
+                    <td>
+                        <span th:if="${c.tipoDocumento == 'DNI'}"
+                              th:text="${c.nombres + ' ' + c.apellidos}">
+                        </span>
+
+                        <span th:if="${c.tipoDocumento == 'RUC'}"
+                              th:text="${c.razonSocial}">
+                        </span>
+                    </td>
+
+                    <td th:text="${c.tipoDocumento}"></td>
+
+                    <td th:text="${c.numeroDocumento}"></td>
+
+                    <td th:text="${c.telefono}"></td>
+
+                    <td th:text="${c.correo}"></td>
+
+                    <td>
+
+                        <span class="badge bg-success"
+                              th:if="${c.estado}">
+                            Activo
+                        </span>
+
+                        <span class="badge bg-primary"
+                              th:unless="${c.estado}">
+                            Inactivo
+                        </span>
+
+                    </td>
+
+                    <td class="text-center d-flex justify-content-center gap-2">
+
+                        <!-- EDITAR -->
+
+                        <button
+                                class="btn btn-sm btn-warning"
+
+                                th:attr="
+                                data-id=${c.id},
+                                data-nombres=${c.nombres},
+                                data-apellidos=${c.apellidos},
+                                data-razonsocial=${c.razonSocial},
+                                data-tipodocumento=${c.tipoDocumento},
+                                data-numerodocumento=${c.numeroDocumento},
+                                data-telefono=${c.telefono},
+                                data-direccion=${c.direccion},
+                                data-correo=${c.correo},
+                                data-estado=${c.estado}"
+
+                                onclick="editarCliente(this)"
+
+                                data-bs-toggle="modal"
+                                data-bs-target="#modalCliente">
+
+                            <i class="bi bi-pencil-square"></i>
+
+                        </button>
+
+                        <!-- ELIMINAR -->
+
+                        <button type="button"
+                                class="btn btn-sm btn-danger btnEliminar"
+                                th:data-id="${c.id}"
+                                th:data-nombre="${c.nombres}">
+
+                            <i class="bi bi-trash-fill"></i>
+
+                        </button>
+
+                        <!-- CAMBIAR ESTADO -->
+
+                        <a th:href="@{/clientes/estado/{id}(id=${c.id})}"
+                           class="btn btn-sm"
+                           th:classappend="${c.estado} ? 'btn-success' : 'btn-primary'">
+
+                            <i class="bi"
+                               th:classappend="${c.estado}
+                               ? ' bi-check-circle-fill'
+                               : ' bi-x-circle-fill'">
+                            </i>
+
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- MODAL CLIENTE -->
+
+<div class="modal fade"
+     id="modalCliente"
+     tabindex="-1">
+
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <!-- HEADER -->
+
+            <div class="modal-header border-0">
+
+                <h5 class="modal-title text-white"
+                    id="tituloModal">
+
+                    Nuevo Cliente
+
+                </h5>
+
+                <button type="button"
+                        class="btn-close btn-close-white"
+                        data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+            <!-- FORM -->
+
+            <form id="formCliente"
+                  th:action="@{/clientes/guardar}"
+                  th:object="${cliente}"
+                  method="post">
+
+                <input type="hidden"
+                       id="id"
+                       name="id">
+
+                <input type="hidden"
+                       id="estadoSunat"
+                       name="estadoSunat"
+                       th:field="*{estadoSunat}">
+
+                <input type="hidden"
+                       id="condicionSunat"
+                       name="condicionSunat"
+                       th:field="*{condicionSunat}">
+
+                <div class="modal-body">
+
+                    <div class="row g-3">
+
+                        <!-- TIPO DOCUMENTO -->
+
+                        <div class="col-md-4">
+
+                            <label class="form-label text-light">
+                                Tipo Documento
+                            </label>
+
+                            <select id="tipoDocumento"
+                                    th:field="*{tipoDocumento}"
+                                    class="form-select"
+                                    th:classappend="${#fields.hasErrors('tipoDocumento')} ? ' is-invalid'">
+
+                                <option value="">Seleccione</option>
+                                <option value="DNI">DNI</option>
+                                <option value="RUC">RUC</option>
+
+                            </select>
+
+                            <div class="invalid-feedback"
+                                 th:errors="*{tipoDocumento}">
+                            </div>
+
+                        </div>
+
+                        <!-- NUMERO DOCUMENTO -->
+
+                        <div class="col-md-4">
+
+                            <label class="form-label text-light">
+                                N° Documento
+                            </label>
+
+                            <div class="input-group">
+
+                                <input type="text"
+                                       id="numeroDocumento"
+                                       th:field="*{numeroDocumento}"
+                                       class="form-control"
+                                       th:classappend="${#fields.hasErrors('numeroDocumento')} ? ' is-invalid'">
+
+                                <button type="button"
+                                        id="btnBuscarDocumento"
+                                        class="btn btn-primary">
+
+                                    <i class="bi bi-search"></i>
+
+                                </button>
+
+                            </div>
+
+                            <div class="invalid-feedback d-block"
+                                 th:errors="*{numeroDocumento}">
+                            </div>
+
+                        </div>
+
+                        <!-- TELEFONO -->
+
+                        <div class="col-md-4">
+
+                            <label class="form-label text-light">
+                                Teléfono
+                            </label>
+
+                            <input type="text"
+                                   id="telefono"
+                                   th:field="*{telefono}"
+                                   class="form-control">
+
+                        </div>
+
+                        <!-- RAZON SOCIAL -->
+
+                        <div class="col-md-6"
+                             id="contenedorRazonSocial"
+                             style="display:none;">
+
+                            <label class="form-label text-light">
+                                Razón Social
+                            </label>
+
+                            <input type="text"
+                                   id="razonSocial"
+                                   th:field="*{razonSocial}"
+                                   class="form-control"
+                                   th:classappend="${#fields.hasErrors('razonSocial')} ? ' is-invalid'">
+
+                            <div class="invalid-feedback"
+                                 th:errors="*{razonSocial}">
+                            </div>
+
+                        </div>
+
+                        <!-- NOMBRES -->
+
+                        <div class="col-md-6"
+                             id="contenedorNombres">
+
+                            <label class="form-label text-light">
+                                Nombres
+                            </label>
+
+                            <input type="text"
+                                   id="nombres"
+                                   th:field="*{nombres}"
+                                   class="form-control"
+                                   th:classappend="${#fields.hasErrors('nombres')} ? ' is-invalid'">
+
+                            <div class="invalid-feedback"
+                                 th:errors="*{nombres}">
+                            </div>
+
+                        </div>
+
+                        <!-- APELLIDOS -->
+
+                        <div class="col-md-6">
+
+                            <label class="form-label text-light">
+                                Apellidos
+                            </label>
+
+                            <input type="text"
+                                   id="apellidos"
+                                   th:field="*{apellidos}"
+                                   class="form-control"
+                                   th:classappend="${#fields.hasErrors('apellidos')} ? ' is-invalid'">
+
+                            <div class="invalid-feedback"
+                                 th:errors="*{apellidos}">
+                            </div>
+
+                        </div>
+
+                        <!-- CORREO -->
+
+                        <div class="col-md-6">
+
+                            <label class="form-label text-light">
+                                Correo
+                            </label>
+
+                            <input type="email"
+                                   id="correo"
+                                   th:field="*{correo}"
+                                   class="form-control">
+
+                        </div>
+
+                        <!-- DIRECCION -->
+
+                        <div class="col-md-6">
+
+                            <label class="form-label text-light">
+                                Dirección
+                            </label>
+
+                            <input type="text"
+                                   id="direccion"
+                                   th:field="*{direccion}"
+                                   class="form-control">
+
+                        </div>
+
+                        <!-- ESTADO -->
+
+                        <div class="col-md-4">
+
+                            <label class="form-label text-light">
+                                Estado
+                            </label>
+
+                            <select id="estado"
+                                    th:field="*{estado}"
+                                    class="form-select">
+
+                                <option value="true">
+                                    Activo
+                                </option>
+
+                                <option value="false">
+                                    Inactivo
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- FOOTER -->
+
+                <div class="modal-footer border-0">
+
+                    <button type="button"
+                            class="btn btn-secondary"
+                            data-bs-dismiss="modal">
+
+                        Cancelar
+
+                    </button>
+
+                    <button type="submit"
+                            class="btn btn-secondary"
+                            id="btnGuardar">
+
+                        Guardar Cliente
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- SCRIPTS -->
+
+<div th:replace="~{fragments/layout :: scripts}"></div>
+
+<script th:src="@{/js/cliente.js}"></script>
+
+<script th:if="${mostrarModal}">
+    document.addEventListener("DOMContentLoaded", () => {
+
+        const modal = new bootstrap.Modal(
+            document.getElementById('modalCliente')
+        );
+
+        modal.show();
+
+        setTimeout(() => {
+
+            if(typeof cambiarCamposDocumento === "function"){
+
+                cambiarCamposDocumento();
+
+            }
+
+        }, 100);
+
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,52 @@
+body{
+    background: #0f172a;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+.titulo{
+    font-weight: bold;
+}
+
+.card-custom{
+    background: #1e293b;
+    border: none;
+    border-radius: 20px;
+}
+
+.table{
+    color: white;
+}
+
+.table thead{
+    background: #334155;
+}
+
+.modal-content{
+    background: #1e293b;
+    color: white;
+    border-radius: 20px;
+}
+
+.form-control,
+.form-select{
+    background: #334155;
+    color: white;
+    border: none;
+}
+
+.form-control:focus,
+.form-select:focus{
+    background: #334155;
+    color: white;
+    box-shadow: none;
+}
+
+.btn-primary{
+    background: #6366f1;
+    border: none;
+}
+
+.btn-primary:hover{
+    background: #4f46e5;
+}

@@ -1,0 +1,62 @@
+body{
+    background: linear-gradient(to right, #2c2c2c, #4b4b4b);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.login-container{
+    width: 100%;
+    max-width: 420px;
+}
+
+.card-login{
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0px 10px 30px rgba(0,0,0,0.3);
+}
+
+.logo{
+    font-size: 60px;
+    color: #555;
+}
+
+.titulo{
+    font-size: 28px;
+    font-weight: bold;
+    color: #333;
+}
+
+.subtitulo{
+    color: #777;
+    margin-bottom: 30px;
+}
+
+.form-control{
+    height: 50px;
+    border-radius: 12px;
+}
+
+.btn-login{
+    background-color: #444;
+    color: white;
+    border-radius: 12px;
+    height: 50px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-login:hover{
+    background-color: #222;
+    color: white;
+}
+
+.footer-text{
+    margin-top: 20px;
+    text-align: center;
+    color: #888;
+    font-size: 14px;
+}

@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfiles - MiniMarket</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- CSS GENERAL -->
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+
+    <!-- CSS PERFILES -->
+    <link rel="stylesheet" th:href="@{/css/usuarios.css}">
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div th:replace="fragments/layout :: sidebar"></div>
+
+<!-- MAIN -->
+
+<div class="main p-4" id="main">
+
+    <!-- TOPBAR -->
+    <div th:replace="~{fragments/layout :: topbar(
+    'Gestión de Perfiles',
+    'Administración de perfiles del sistema',
+    ~{fragments/layout :: btnPerfil}
+    )}">
+    </div>
+
+    <!-- TABLA -->
+
+    <div class="bg-card border-custom rounded-4 p-4 table-container">
+
+        <div class="table-responsive">
+
+            <table class="table table-dark align-middle table-hover">
+
+                <thead>
+
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Descripción</th>
+                    <th>Estado</th>
+                    <th class="text-center">Acciones</th>
+                </tr>
+
+                </thead>
+
+                <tbody>
+
+                <tr th:each="p : ${perfiles}">
+
+                    <td th:text="${p.id}"></td>
+
+                    <td th:text="${p.nombre}"></td>
+
+                    <td th:text="${p.descripcion}"></td>
+
+                    <td>
+
+                        <span class="badge bg-success"
+                              th:if="${p.estado}">
+                            Activo
+                        </span>
+
+                        <span class="badge bg-primary"
+                              th:unless="${p.estado}">
+                            Inactivo
+                        </span>
+
+                    </td>
+
+                    <td class="text-center">
+
+                        <!-- EDITAR -->
+
+                        <button type="button" class="btn btn-sm btn-warning"
+
+                                th:attr="
+                                data-id=${p.id},
+                                data-nombre=${p.nombre},
+                                data-descripcion=${p.descripcion},
+                                data-estado=${p.estado},
+                                data-dashboard=${p.permiso != null ? p.permiso.dashboard : false},
+                                data-usuarios=${p.permiso != null ? p.permiso.usuarios : false},
+                                data-perfiles=${p.permiso != null ? p.permiso.perfiles : false},
+                                data-categorias=${p.permiso != null ? p.permiso.categorias : false},
+                                data-productos=${p.permiso != null ? p.permiso.productos : false}"
+                                onclick="editarPerfil(this)"
+
+                                data-bs-toggle="modal"
+                                data-bs-target="#modalPerfil">
+
+                            <i class="bi bi-pencil-square"></i>
+
+                        </button>
+
+                        <!-- ELIMINAR -->
+
+                        <button type="button"
+                                class="btn btn-sm btn-danger btnEliminar"
+                                th:data-id="${p.id}"
+                                th:data-nombre="${p.nombre}">
+
+                            <i class="bi bi-trash-fill"></i>
+
+                        </button>
+
+                        <!-- CAMBIAR ESTADO -->
+
+                        <a th:href="@{/perfiles/estado/{id}(id=${p.id})}"
+                           class="btn btn-sm"
+                           th:classappend="${p.estado} ? 'btn-success' : 'btn-primary'">
+
+                            <i class="bi"
+                               th:classappend="${p.estado} ? ' bi-check-circle-fill' : ' bi-x-circle-fill'">
+                            </i>
+
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- MODAL -->
+
+<div class="modal fade"
+     id="modalPerfil"
+     tabindex="-1">
+
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+
+        <div class="modal-content modal-custom">
+
+            <div class="modal-header border-0">
+
+                <h5 class="modal-title text-white" id="tituloModal"
+                    th:text="${modo == 'editar'} ? 'Editar Perfil' : 'Nuevo Perfil'">
+                    Nuevo Perfil
+                </h5>
+
+                <button type="button"
+                        class="btn-close btn-close-white"
+                        data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+            <form id="formPerfil"
+                  th:action="@{/perfiles/guardar}"
+                  method="post"
+                  th:object="${perfil}">
+
+                <div class="modal-body">
+
+                    <input type="hidden"
+                           id="id"
+                           name="id"
+                           th:field="*{id}">
+
+                    <div class="row g-3">
+
+                        <!-- NOMBRE -->
+
+                        <div class="col-md-6">
+
+                            <label class="form-label text-light">
+                                Nombre del Perfil
+                            </label>
+
+                            <input type="text"
+                                   id="nombre"
+                                   th:field="*{nombre}"
+                                   class="form-control input-dark"
+                                   th:classappend="${#fields.hasErrors('nombre')} ? ' is-invalid'">
+
+                            <div class="invalid-feedback"
+                                 th:if="${#fields.hasErrors('nombre')}"
+                                 th:errors="*{nombre}">
+                            </div>
+                        </div>
+
+                        <!-- DESCRIPCION -->
+
+                        <div class="col-md-6">
+
+                            <label class="form-label text-light">
+                                Descripción
+                            </label>
+
+                            <input type="text"
+                                   id="descripcion"
+                                   th:field="*{descripcion}"
+                                   class="form-control input-dark"
+                                   th:classappend="${#fields.hasErrors('descripcion')} ? 'is-invalid'">
+
+                            <div class="invalid-feedback"
+                                 th:if="${#fields.hasErrors('descripcion')}"
+                                 th:errors="*{descripcion}">
+                            </div>
+                        </div>
+
+                        <!-- ESTADO -->
+
+                        <div class="col-md-6">
+
+                            <label class="form-label text-light">
+                                Estado
+                            </label>
+
+                            <select id="estado" th:field="*{estado}" class="form-select input-dark">
+
+                                <option th:value="true">Activo</option>
+
+                                <option th:value="false">Inactivo</option>
+
+                            </select>
+
+                        </div>
+
+                        <!-- PERMISOS -->
+
+                        <div class="col-12 mt-3">
+
+                            <label class="form-label text-light fw-bold">
+                                Permisos del Sistema
+                            </label>
+
+                            <div th:if="${errorPermisos}"
+                                 class="alert alert-danger py-2">
+
+                                <span th:text="${errorPermisos}"></span>
+
+                            </div>
+
+                            <div class="row g-3 mt-1">
+
+                                <div class="col-md-4">
+
+                                    <div class="form-check">
+
+                                        <input class="form-check-input"
+                                               type="checkbox"
+                                               id="dashboard"
+                                               name="dashboard">
+
+                                        <label class="form-check-label text-light">
+                                            Dashboard
+                                        </label>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="col-md-4">
+
+                                    <div class="form-check">
+
+                                        <input class="form-check-input"
+                                               type="checkbox"
+                                               id="usuarios"
+                                               name="usuarios">
+
+                                        <label class="form-check-label text-light">
+                                            Usuarios
+                                        </label>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="col-md-4">
+
+                                    <div class="form-check">
+
+                                        <input class="form-check-input"
+                                               type="checkbox"
+                                               id="perfiles"
+                                               name="perfiles">
+
+                                        <label class="form-check-label text-light">
+                                            Perfiles
+                                        </label>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="col-md-4">
+
+                                    <div class="form-check">
+
+                                        <input class="form-check-input"
+                                               type="checkbox"
+                                               id="categorias"
+                                               name="categorias">
+
+                                        <label class="form-check-label text-light">
+                                            Categorías
+                                        </label>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="col-md-4">
+
+                                    <div class="form-check">
+
+                                        <input class="form-check-input"
+                                               type="checkbox"
+                                               id="productos"
+                                               name="productos">
+
+                                        <label class="form-check-label text-light">
+                                            Productos
+                                        </label>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+
+                    </div>
+
+                </div>
+
+                <div class="modal-footer border-0">
+
+                    <button type="button"
+                            class="btn btn-secondary"
+                            data-bs-dismiss="modal">
+
+                        Cancelar
+
+                    </button>
+
+                    <button type="submit"
+                            class="btn btn-secondary"
+                            id="btnGuardar">
+
+                        Guardar Perfil
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- SCRIPTS GLOBALES -->
+<div th:replace="~{fragments/layout :: scripts}"></div>
+
+<!-- SCRIPT PERFIL -->
+<script th:src="@{/js/perfil.js}"></script>
+
+<script th:if="${mostrarModal}">
+    document.addEventListener("DOMContentLoaded", () => {
+        const modal = new bootstrap.Modal(document.getElementById('modalPerfil'));
+        modal.show();
+    });
+</script>
+
+</body>
+</html>

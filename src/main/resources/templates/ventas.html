@@ -1,0 +1,1732 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Ventas</title>
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+          rel="stylesheet">
+
+
+    <link rel="stylesheet"
+          th:href="@{/css/dashboard.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/ventas.css}">
+
+</head>
+
+<body>
+
+<div class="d-flex">
+
+    <!-- SIDEBAR -->
+
+    <div th:replace="fragments/layout :: sidebar"></div>
+
+    <!-- CONTENIDO -->
+
+    <div class="main p-4" id="main">
+
+        <!-- TOPBAR -->
+
+        <div th:replace="~{fragments/layout :: topbar(
+            'Gestión de Ventas',
+            'Administración de ventas',
+            ~{fragments/layout :: btnVenta}
+            )}">
+        </div>
+
+        <!-- CARD PRINCIPAL -->
+
+        <div class="bg-card border-custom rounded-4 p-4 table-container">
+
+                <!-- FILTROS -->
+
+                <div class="row mb-4">
+
+                    <div class="col-md-4">
+
+                        <input
+                                type="text"
+                                class="form-control input-dark"
+                                id="buscarVenta"
+                                placeholder="Buscar venta...">
+
+                    </div>
+
+                    <div class="col-md-3">
+
+                        <input
+                                type="date"
+                                class="form-control input-dark">
+
+                    </div>
+
+                    <div class="col-md-3">
+
+                        <select class="form-select input-dark">
+
+                            <option value="">
+                                Todos
+                            </option>
+
+                            <option>
+                                REGISTRADA
+                            </option>
+
+                            <option>
+                                ANULADA
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <!-- TABLA -->
+
+                <div class="table-responsive">
+
+                    <table class="table table-dark
+                                  table-hover align-middle">
+
+                        <thead>
+
+                        <tr>
+
+                            <th>ID</th>
+
+                            <th>N° Venta</th>
+
+                            <th>Cliente</th>
+
+                            <th>Vendedor</th>
+
+                            <th>Fecha</th>
+
+                            <th>Total</th>
+
+                            <th>Forma Pago</th>
+
+                            <th>Tipo Pago</th>
+
+                            <th>Deuda</th>
+
+                            <th>Progreso</th>
+
+                            <th>Estado</th>
+
+                            <th>Sunat</th>
+
+                            <th width="180">
+                                Acciones
+                            </th>
+
+                        </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                        <tr th:each="venta : ${ventas}">
+
+                            <td th:text="${venta.id}">
+                            </td>
+
+                            <td>
+
+                                <span
+                                        class="badge bg-primary"
+                                        th:text="${venta.numeroVenta}">
+                                </span>
+
+                            </td>
+
+                            <td>
+
+                                <span
+                                        th:text="${venta.cliente != null ?
+                                  venta.cliente.numeroDocumento : ''}">
+                                </span>
+
+                                <br>
+
+                                <small
+                                        class="text-secondary">
+
+                                    <span
+                                            th:text="${venta.cliente.razonSocial != null and !#strings.isEmpty(venta.cliente.razonSocial) ?
+                                          venta.cliente.razonSocial :
+                                          venta.cliente.nombres + ' ' + venta.cliente.apellidos}">
+                                    </span>
+
+                                </small>
+
+                            </td>
+
+                            <td
+                                    th:text="${venta.usuario.nombre}">
+                            </td>
+
+                            <td
+                                    th:text="${venta.fecha}">
+                            </td>
+
+                            <td>
+                                S/
+                                <span th:text="${#numbers.formatDecimal(
+                                  venta.total,
+                                  1,
+                                  2)}">
+                            </span>
+                            </td>
+
+                            <!-- EFECTIVO / YAPE / PLIN -->
+                            <td th:text="${venta.formaPago}">
+                            </td>
+
+                            <!-- CONTADO / CREDITO -->
+                            <td>
+
+    <span
+            th:class="${venta.tipoPago == 'CREDITO'}
+                  ? 'badge bg-warning text-dark'
+                  : 'badge bg-info'"
+
+            th:text="${venta.tipoPago}">
+    </span>
+
+                            </td>
+
+                            <!-- DEUDA -->
+                            <td>
+
+                                S/
+
+                                <span
+                                        th:text="${#numbers.formatDecimal(
+                                         venta.deuda != null ? venta.deuda : 0,
+                                         1,
+                                         2)}">
+                                </span>
+
+                            </td>
+
+                            <!-- PROGRESO -->
+                            <td>
+
+                            <span
+                                    th:text="${venta.tipoPago == 'CREDITO' ?
+                                venta.cuotasPagadas + '/' + venta.numeroCuotas :
+                                'N/A'}">
+                            </span>
+
+                            </td>
+
+                            <td>
+
+                                <span
+                                        class="badge bg-success"
+                                        th:text="${venta.estadoVenta}">
+                                </span>
+
+                            </td>
+
+                            <td>
+
+                                <span
+                                        class="badge bg-warning text-dark"
+                                        th:text="${venta.estadoSunat}">
+                                </span>
+
+                            </td>
+
+                            <td>
+
+                                <!-- DROPDOWN -->
+
+                                <div class="dropdown">
+
+                                    <button
+                                            class="btn btn-secondary btn-sm dropdown-toggle"
+                                            data-bs-toggle="dropdown">
+
+                                        Más acciones
+
+                                    </button>
+
+                                    <ul class="dropdown-menu dropdown-menu-dark">
+
+                                        <!-- DETALLE -->
+
+                                        <li>
+
+                                            <a href="#"
+                                               class="dropdown-item"
+                                               data-bs-toggle="modal"
+                                               data-bs-target="#modalDetalleVenta"
+                                               th:data-id="${venta.id}"
+                                               onclick="verDetalleVenta(this)">
+
+                                                <i class="bi bi-eye"></i>
+                                                Ver detalle
+
+                                            </a>
+
+                                        </li>
+
+                                        <!-- EMITIR -->
+
+                                        <li>
+
+                                            <a href="#"
+                                               class="dropdown-item">
+
+                                                <i class="bi bi-receipt"></i>
+
+                                                Emitir
+
+                                            </a>
+
+                                        </li>
+
+                                        <!-- ENVIAR -->
+
+                                        <li>
+
+                                            <a href="#"
+                                               class="dropdown-item btnEnviar"
+
+                                               data-bs-toggle="modal"
+                                               data-bs-target="#modalEnviarComprobante"
+
+                                               th:data-id="${venta.id}">
+
+                                                <i class="bi bi-envelope"></i>
+                                                Enviar comprobante
+
+                                            </a>
+
+                                        </li>
+
+                                        <li>
+
+                                            <hr class="dropdown-divider">
+
+                                        </li>
+
+                                        <!-- ELIMINAR -->
+
+                                        <li>
+
+                                            <a
+                                                    href="#"
+
+                                                    class="dropdown-item text-danger btnEliminar"
+
+                                                    th:data-id="${venta.id}"
+
+                                                    th:data-nombre="${venta.numeroVenta}">
+
+                                                <i class="bi bi-trash"></i>
+
+                                                Eliminar
+
+                                            </a>
+
+                                        </li>
+
+                                    </ul>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- MODAL NUEVA VENTA -->
+
+<div class="modal fade"
+     id="modalVenta"
+     tabindex="-1">
+
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+
+        <div class="modal-content bg-card border-custom text-light">
+
+            <form id="formVenta"
+                  th:action="@{/ventas/guardar}"
+                  method="post">
+
+                <!-- HEADER -->
+
+                <div class="modal-header">
+
+                    <h5 class="modal-title">
+
+                        <i class="bi bi-cart-check"></i>
+                        Nueva Venta
+
+                    </h5>
+
+                    <button type="button"
+                            class="btn-close btn-close-white"
+                            data-bs-dismiss="modal">
+                    </button>
+
+                </div>
+
+                <!-- BODY -->
+
+                <div class="modal-body">
+
+                    <!-- CLIENTE -->
+
+                    <div class="card bg-dark border-secondary mb-4">
+
+                        <div class="card-body">
+
+                            <h6 class="text-white mb-3">
+
+                                Datos del Cliente
+
+                            </h6>
+
+                            <div class="row">
+
+                                <div class="col-md-3">
+
+                                    <label class="form-label text-white">
+
+                                        Documento
+
+                                    </label>
+
+                                    <input
+                                            type="text"
+                                            id="documentoCliente"
+                                            class="form-control input-dark"
+                                            placeholder="DNI / RUC">
+
+                                </div>
+
+                                <div class="col-md-2 d-flex align-items-end">
+
+                                    <button
+                                            type="button"
+                                            id="btnBuscarCliente"
+                                            class="btn btn-secondary w-100">
+
+                                        Buscar Cliente
+
+                                    </button>
+
+                                    <button
+                                            type="button"
+                                            id="btnCambiarCliente"
+                                            class="btn btn-success w-100"
+                                            style="display:none;">
+
+                                        Cambia Cliente
+
+                                    </button>
+
+                                </div>
+
+                                <div class="col-md-7">
+
+                                    <label class="form-label text-white">
+
+                                        Cliente
+
+                                    </label>
+
+                                    <input
+                                            type="text"
+                                            id="nombreCliente"
+                                            class="form-control input-dark"
+                                            readonly>
+
+                                </div>
+
+                            </div>
+
+                            <input
+                                    type="hidden"
+                                    id="clienteId"
+                                    name="cliente.id">
+
+                        </div>
+
+                    </div>
+
+                    <!-- CABECERA VENTA -->
+
+                    <div class="row mb-4">
+
+                        <div class="col-md-4">
+
+                            <label class="form-label">
+
+                                Comprobante
+
+                            </label>
+
+                            <input
+                                    type="text"
+                                    class="form-control input-dark"
+                                    value="NOTA DE VENTA"
+                                    readonly>
+
+                        </div>
+
+                        <div class="col-md-4">
+
+                            <label class="form-label">
+                                Tipo de Pago
+                            </label>
+
+                            <select
+                                    class="form-select input-dark"
+                                    id="tipoPago"
+                                    name="tipoPago">
+
+                                <option value="CONTADO">
+                                    Contado
+                                </option>
+
+                                <option value="CREDITO">
+                                    Crédito
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="col-md-4">
+
+                            <label class="form-label">
+
+                                N° Venta
+
+                            </label>
+
+                            <input
+                                    type="text"
+                                    class="form-control input-dark"
+                                    value="Automático"
+                                    readonly>
+
+                        </div>
+
+                    </div>
+
+                    <div
+                            id="bloqueCredito"
+                            class="card bg-dark border-secondary mb-4"
+                            style="display:none;">
+
+                        <div class="card-body">
+
+                            <h6 class="text-warning mb-3">
+
+                                Datos del Crédito
+
+                            </h6>
+
+                            <div class="row">
+
+                                <div class="col-md-3">
+
+                                    <label class="form-label text-white">
+                                        Pago Inicial
+                                    </label>
+
+                                    <input
+                                            type="number"
+                                            id="pagoInicial"
+                                            name="pagoInicial"
+                                            class="form-control input-dark"
+                                            value="0"
+                                            min="0"
+                                            step="0.01">
+
+                                </div>
+
+                                <div class="col-md-3">
+
+                                    <label class="form-label text-white">
+                                        N° Cuotas
+                                    </label>
+
+                                    <input
+                                            type="number"
+                                            id="numeroCuotas"
+                                            name="numeroCuotas"
+                                            class="form-control input-dark"
+                                            value="1"
+                                            min="1"
+                                            max="36"
+                                    >
+
+                                </div>
+
+                                <div class="col-md-3">
+
+                                    <label class="form-label text-white">
+                                        Interés %
+                                    </label>
+
+                                    <input
+                                            type="number"
+                                            id="interes"
+                                            name="interes"
+                                            class="form-control input-dark"
+                                            value="0"
+                                            min="0"
+                                            step="0.01">
+
+                                </div>
+
+                                <div class="col-md-3">
+
+                                    <label class="form-label text-white">
+                                        Intervalo
+                                    </label>
+
+                                    <select
+                                            id="intervaloPago"
+                                            name="intervaloPago"
+                                            class="form-select input-dark">
+
+                                        <option value="15">
+                                            Quincenal
+                                        </option>
+
+                                        <option value="30">
+                                            Mensual
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+                            </div>
+
+                            <hr>
+
+                            <div class="card bg-secondary border-0 mt-3">
+
+                                <div class="card-header bg-dark-subtle">
+
+                                    <h5 class="text-dark mb-0">
+                                        Resumen del Crédito
+                                    </h5>
+
+                                </div>
+
+                                <div class="card-body">
+
+                                    <div class="row text-white">
+
+                                        <div class="col-6">
+                                            Total Venta:
+                                        </div>
+
+                                        <div class="col-6 text-end">
+                                            S/ <span id="resumenTotalVenta">0.00</span>
+                                        </div>
+
+                                        <div class="col-6">
+                                            Pago Inicial:
+                                        </div>
+
+                                        <div class="col-6 text-end">
+                                            S/ <span id="resumenPagoInicial">0.00</span>
+                                        </div>
+
+                                        <div class="col-6">
+                                            Deuda Inicial:
+                                        </div>
+
+                                        <div class="col-6 text-end">
+                                            S/ <span id="resumenDeudaInicial">0.00</span>
+                                        </div>
+
+                                        <div class="col-6">
+                                            Interés:
+                                        </div>
+
+                                        <div class="col-6 text-end">
+                                            S/ <span id="resumenInteres">0.00</span>
+                                        </div>
+
+                                        <div class="col-6">
+                                            Monto a Financiar:
+                                        </div>
+
+                                        <div class="col-6 text-end text-warning fw-bold">
+                                            S/ <span id="resumenMontoFinanciar">0.00</span>
+                                        </div>
+
+                                        <div class="col-6">
+                                            N° Cuotas:
+                                        </div>
+
+                                        <div class="col-6 text-end">
+                                            <span id="resumenCantidadCuotas">0</span>
+                                        </div>
+
+                                        <div class="col-6">
+                                            Monto por Cuota:
+                                        </div>
+
+                                        <div class="col-6 text-end text-info fw-bold">
+                                            S/ <span id="resumenMontoCuota">0.00</span>
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <div class="card bg-secondary border-0 mt-3">
+
+                                <div class="card-header">
+
+                                    <h5 class="text-white mb-0">
+                                        Cronograma de Pagos
+                                    </h5>
+
+                                </div>
+
+                                <div class="card-body p-0">
+
+                                    <table class="table table-dark table-hover mb-0">
+
+                                        <thead>
+
+                                        <tr>
+
+                                            <th>Cuota</th>
+
+                                            <th>Fecha Vencimiento</th>
+
+                                            <th>Monto</th>
+
+                                        </tr>
+
+                                        </thead>
+
+                                        <tbody id="tbodyCronograma">
+
+                                        <tr>
+
+                                            <td colspan="3" class="text-center">
+
+                                                Sin cronograma
+
+                                            </td>
+
+                                        </tr>
+
+                                        </tbody>
+
+                                    </table>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- BOTONES -->
+
+                    <div class="d-flex gap-2 mb-3">
+
+                        <button
+                                type="button"
+                                class="btn btn-success"
+
+                                data-bs-toggle="modal"
+                                data-bs-target="#modalProductos">
+
+                            <i class="bi bi-plus-circle"></i>
+
+                            Agregar Producto
+
+                        </button>
+
+                        <button
+                                type="button"
+                                class="btn btn-secondary">
+
+                            <i class="bi bi-file-earmark-arrow-up"></i>
+
+                            Cargar Cotización
+
+                        </button>
+
+                    </div>
+
+                    <!-- DETALLE -->
+
+                    <div class="table-responsive">
+
+                        <table
+                                class="table table-dark table-bordered">
+
+                            <thead>
+
+                            <tr>
+
+                                <th width="80">
+
+                                    Imagen
+
+                                </th>
+
+                                <th>
+
+                                    Producto
+
+                                </th>
+
+                                <th width="120">
+
+                                    Precio
+
+                                </th>
+
+                                <th width="120">
+
+                                    Cantidad
+
+                                </th>
+
+                                <th width="120">
+
+                                    Subtotal
+
+                                </th>
+
+                                <th width="80">
+
+                                    Acción
+
+                                </th>
+
+                            </tr>
+
+                            </thead>
+
+                            <tbody id="detalleVenta">
+
+                            <!-- JS -->
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <!-- TOTAL -->
+                    <div class="row mt-4">
+
+                        <div class="col-md-8"></div>
+
+                        <div class="col-md-4">
+
+                            <div class="card bg-success">
+
+                                <div class="card-body">
+
+                                    <div id="bloqueContado">
+
+                                        <h6 class="text-center">
+                                            TOTAL A PAGAR
+                                        </h6>
+
+                                        <h2 class="text-center">
+                                            S/ <span id="totalVenta">0.00</span>
+                                        </h2>
+
+                                    </div>
+
+                                    <div id="bloqueCreditoTotal"
+                                         style="display:none;">
+
+                                        <div class="d-flex justify-content-between mb-2">
+
+                                            <strong>Total Venta:</strong>
+
+                                            <span>
+                            S/ <span id="totalVentaCredito">0.00</span>
+                        </span>
+
+                                        </div>
+
+                                        <div class="d-flex justify-content-between">
+
+                                            <strong>Total Financiado:</strong>
+
+                                            <span>
+                            S/ <span id="totalFinanciado">0.00</span>
+                        </span>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- FOOTER -->
+
+                <div class="modal-footer">
+
+                    <button
+                            type="button"
+                            class="btn btn-secondary"
+                            data-bs-dismiss="modal">
+
+                        Cancelar
+
+                    </button>
+
+                    <button
+                            id="btnGuardarVenta"
+                            type="submit"
+                            class="btn btn-secondary">
+
+                        <i class="bi bi-save"></i>
+
+                        Guardar Venta
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- MODAL SELECCIONAR PRODUCTOS -->
+
+<div class="modal fade"
+     id="modalProductos"
+     tabindex="-1">
+
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+
+        <div class="modal-content bg-light">
+
+            <!-- HEADER -->
+
+            <div class="modal-header">
+
+                <h5 class="modal-title">
+
+                    <i class="bi bi-box-seam"></i>
+
+                    Seleccionar Producto
+
+                </h5>
+
+                <button
+                        type="button"
+                        class="btn-close btn-close-white"
+                        data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+            <!-- BODY -->
+
+            <div class="modal-body">
+
+                <!-- BUSCADOR -->
+
+                <div class="row mb-4">
+
+                    <div class="col-md-12">
+
+                        <input
+                                type="text"
+                                id="buscarProducto"
+                                class="form-control input-dark"
+                                placeholder="Buscar producto...">
+
+                    </div>
+
+                </div>
+
+                <!-- TABLA PRODUCTOS -->
+
+                <div class="table-responsive">
+
+                    <table
+                            class="table table-dark table-hover align-middle">
+
+                        <thead>
+
+                        <tr>
+
+                            <th width="80">
+
+                                Imagen
+
+                            </th>
+
+                            <th>
+
+                                Producto
+
+                            </th>
+
+                            <th>
+
+                                Categoría
+
+                            </th>
+
+                            <th width="120">
+
+                                Precio
+
+                            </th>
+
+                            <th width="120">
+
+                                Stock
+
+                            </th>
+                            <th width="120">
+                                Acción
+                            </th>
+
+                        </tr>
+
+                        </thead>
+
+                        <tbody id="tablaProductos">
+
+                        <tr th:each="producto : ${productos}">
+
+                            <!-- IMAGEN -->
+
+                            <td>
+
+                                <img
+
+                                        th:if="${!producto.imagenes.isEmpty()}"
+
+                                        th:src="@{'/' + ${producto.imagenes[0].nombreImagen}}"
+
+                                        class="img-producto">
+
+                                <img
+
+                                        th:if="${producto.imagenes.isEmpty()}"
+
+                                        src="/images/no-image.png"
+
+                                        class="img-producto">
+
+                            </td>
+
+                            <!-- NOMBRE -->
+
+                            <td>
+
+                                <strong
+                                        th:text="${producto.nombre}">
+                                </strong>
+
+                                <br>
+
+                                <small
+                                        class="text-secondary"
+
+                                        th:text="${producto.descripcion}">
+                                </small>
+
+                            </td>
+
+                            <!-- CATEGORIA -->
+
+                            <td
+                                    th:text="${producto.categoria.nombre}">
+                            </td>
+
+                            <!-- PRECIO -->
+
+                            <td>
+
+                                S/
+
+                                <span
+                                        th:text="${producto.precio}">
+                                </span>
+
+                            </td>
+
+                            <!-- STOCK -->
+
+                            <td>
+
+                                <span
+                                        class="badge bg-info"
+
+                                        th:text="${producto.stock}">
+                                </span>
+
+                            </td>
+
+                            <!-- BOTON AGREGAR -->
+
+                            <td>
+
+                                <button
+                                        type="button"
+
+                                        class="btn btn-success btnAgregarProducto"
+
+                                        th:data-id="${producto.id}"
+
+                                        th:data-nombre="${producto.nombre}"
+
+                                        th:data-precio="${producto.precio}"
+
+                                        th:data-stock="${producto.stock}"
+
+                                        th:data-imagen="${!producto.imagenes.isEmpty() ? producto.imagenes[0].nombreImagen : ''}">
+
+                                    <i class="bi bi-plus-circle"></i>
+
+                                    Agregar
+
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+            <!-- FOOTER -->
+
+            <div class="modal-footer">
+
+                <button
+                        type="button"
+                        class="btn btn-secondary"
+                        data-bs-dismiss="modal">
+
+                    Cerrar
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- MODAL DETALLE VENTA -->
+
+<div class="modal fade"
+     id="modalDetalleVenta"
+     tabindex="-1">
+
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <div>
+
+                    <h5 class="modal-title mb-0">
+
+                        <i class="bi bi-receipt-cutoff"></i>
+
+                        Detalle de Venta
+
+                    </h5>
+
+                    <small class="text-secondary">
+
+                        N° Venta:
+                        <span id="detalleNumeroVenta">
+                        -
+                        </span>
+
+                    </small>
+
+                </div>
+
+                <button
+                        type="button"
+                        class="btn-close btn-close-white"
+                        data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <!-- DATOS -->
+
+                <div class="card bg-dark border-secondary mb-4">
+
+                    <div class="card-body">
+
+                        <div class="row">
+
+                            <div class="col-md-6 text-white">
+
+                                <p class="mb-2">
+                                    <strong>Cliente:</strong>
+                                    <span id="detalleClienteTexto"></span>
+                                </p>
+
+                                <p class="mb-2">
+                                    <strong>Documento:</strong>
+                                    <span id="detalleDocumento"></span>
+                                </p>
+
+                                <p class="mb-0">
+                                    <strong>Correo:</strong>
+                                    <span id="detalleCorreoTexto"></span>
+                                </p>
+
+                            </div>
+
+                            <div class="col-md-6 text-white">
+
+                                <p class="mb-2">
+                                    <strong>Fecha:</strong>
+                                    <span id="detalleFechaTexto"></span>
+                                </p>
+
+                                <p class="mb-2">
+                                    <strong>Tipo Pago:</strong>
+
+                                    <span
+                                            id="detalleTipoPago"
+                                            class="badge bg-info">
+                    </span>
+
+                                </p>
+
+                                <p class="mb-0">
+                                    <strong>Estado:</strong>
+
+                                    <span
+                                            id="detalleEstadoVenta"
+                                            class="badge bg-warning text-dark">
+                    </span>
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- TABLA -->
+
+                <div class="table-responsive">
+
+                    <table
+                            class="table table-dark table-bordered">
+
+                        <thead>
+
+                        <tr>
+
+                            <th>Producto</th>
+                            <th>Precio</th>
+                            <th>Cantidad</th>
+                            <th>Subtotal</th>
+
+                        </tr>
+
+                        </thead>
+
+                        <tbody id="detalleVentaBody">
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <!-- RESUMEN -->
+
+                <div class="card bg-dark border-secondary mt-4 text-white">
+
+                    <div class="card-header">
+
+                        <h6 class="mb-0">
+
+                            Resumen Financiero
+
+                        </h6>
+
+                    </div>
+
+                    <div class="card-body">
+
+                        <div class="row">
+
+                            <div class="col-6">
+
+                                Total Venta
+
+                            </div>
+
+                            <div class="col-6 text-end">
+
+                                S/
+                                <span id="detalleTotalVenta">
+                                    0.00
+                                </span>
+
+                            </div>
+
+                            <div class="col-6">
+
+                                Deuda Pendiente
+
+                            </div>
+
+                            <div class="col-6 text-end text-danger">
+
+                                S/
+                                <span id="detalleDeuda">
+                                    0.00
+                                </span>
+
+                            </div>
+
+                            <div class="col-6">
+
+                                Cuotas Pagadas
+
+                            </div>
+
+                            <div class="col-6 text-end">
+
+                            <span id="detalleProgreso">
+                                N/A
+                            </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="card bg-dark border-secondary mt-4">
+
+                    <div class="card-header d-flex justify-content-between align-items-center">
+
+                        <h6 class="mb-0 text-white">
+                            Cronograma de Cuotas
+                        </h6>
+
+                        <span class="badge bg-info">
+
+            <span id="detalleProgresoCuotas">
+                0/0
+            </span>
+
+            pagadas
+
+        </span>
+
+                    </div>
+
+                    <div class="card-body">
+
+                        <div
+                                id="detalleCuotasBody"
+                                class="row g-3">
+
+                            <!-- JS -->
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button
+                        id="btnPagarVenta"
+                        class="btn btn-success"
+                        style="display:none;">
+
+                    <i class="bi bi-cash-coin"></i>
+
+                    Pagar
+
+                </button>
+
+                <button
+                        class="btn btn-info">
+
+                    <i class="bi bi-receipt"></i>
+
+                    Ticket 80mm
+
+                </button>
+
+                <button
+                        class="btn btn-secondary">
+
+                    <i class="bi bi-printer"></i>
+
+                    Imprimir A4
+
+                </button>
+
+                <button
+                        class="btn btn-secondary"
+                        data-bs-dismiss="modal">
+
+                    Cerrar
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- MODAL ENVIAR COMPROBANTE -->
+
+<div class="modal fade"
+     id="modalEnviarComprobante"
+     tabindex="-1">
+
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title">
+
+                    <i class="bi bi-envelope"></i>
+
+                    Enviar Comprobante
+
+                </h5>
+
+                <button
+                        type="button"
+                        class="btn-close btn-close-white"
+                        data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+
+                        Correo Destino
+
+                    </label>
+
+                    <input
+                            id="correoDestino"
+                            type="email"
+                            class="form-control input-dark">
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+
+                        Asunto
+
+                    </label>
+
+                    <input
+                            class="form-control input-dark"
+                            value="Comprobante de Venta">
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+
+                        Mensaje
+
+                    </label>
+
+                    <textarea
+                            class="form-control input-dark"
+                            rows="4">
+
+Gracias por su compra.
+
+Adjuntamos su comprobante.
+
+                    </textarea>
+
+                </div>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button
+                        class="btn btn-secondary"
+                        data-bs-dismiss="modal">
+
+                    Cancelar
+
+                </button>
+
+                <button
+                        class="btn btn-success">
+
+                    <i class="bi bi-send"></i>
+
+                    Enviar
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- MODAL PAGO CUOTA  -->
+<div class="modal fade" id="modalPagoCuota" tabindex="-1">
+    <div class="modal-dialog modal-md">
+        <div class="modal-content bg-dark text-white border-secondary">
+
+            <!-- HEADER -->
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="bi bi-cash-coin"></i>
+                    Registrar Pago de Cuota
+                </h5>
+
+                <button type="button"
+                        class="btn-close btn-close-white"
+                        data-bs-dismiss="modal"></button>
+            </div>
+
+            <!-- BODY -->
+            <div class="modal-body">
+
+                <!-- INFO CUOTA -->
+                <div class="card bg-secondary border-0 mb-3">
+                    <div class="card-body d-flex justify-content-between">
+                        <div>
+                            <strong>Cuota N°</strong><br>
+                            <span id="pagoCuotaNumero">-</span>
+                        </div>
+
+                        <div>
+                            <strong>Monto</strong><br>
+                            S/ <span id="pagoCuotaMonto">0.00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TIPO PAGO -->
+                <div class="mb-3">
+                    <label class="form-label">Tipo de Pago</label>
+                    <div class="d-flex gap-3">
+
+                        <button type="button"
+                                class="btn btn-outline-light w-50 tipoPagoBtn active"
+                                data-tipo="COMPLETO">
+                            Completo
+                        </button>
+
+                        <button type="button"
+                                class="btn btn-outline-warning w-50 tipoPagoBtn"
+                                data-tipo="MIXTO">
+                            Mixto
+                        </button>
+
+                    </div>
+                </div>
+
+                <!-- FORMAS DE PAGO (MIXTO) -->
+                <div id="bloqueMixto" style="display:none;">
+
+                    <div class="card bg-secondary border-0 mb-3">
+                        <div class="card-body">
+
+                            <div class="d-flex justify-content-between">
+                                <strong>Total:</strong>
+                                <span>S/ <span id="totalCuota">0.00</span></span>
+                            </div>
+
+                            <div class="d-flex justify-content-between">
+                                <strong>Distribuido:</strong>
+                                <span>S/ <span id="totalDistribuido">0.00</span></span>
+                            </div>
+
+                            <div class="d-flex justify-content-between text-warning">
+                                <strong>Saldo:</strong>
+                                <span>S/ <span id="saldoCuota">0.00</span></span>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- LISTA MODALIDADES -->
+                    <div id="listaMetodos"></div>
+
+                    <button
+                            type="button"
+                            class="btn btn-outline-info btn-sm mt-2"
+                            id="btnAgregarMetodo">
+                        + Agregar Modalidad
+                    </button>
+
+                </div>
+
+                <!-- METODO SIMPLE -->
+                <div id="bloqueSimple">
+
+                    <label class="form-label">Modalidad de Pago</label>
+                    <select class="form-select mb-3" id="metodoSimple">
+                        <option value="">Seleccionar...</option>
+                        <option>Efectivo</option>
+                        <option>Yape</option>
+                        <option>Transferencia</option>
+                        <option>Tarjeta Débito</option>
+                    </select>
+
+                </div>
+
+                <!-- REFERENCIA -->
+                <div class="mb-3">
+                    <label class="form-label">N° Transacción / Referencia</label>
+                    <input type="text"
+                           class="form-control"
+                           id="referenciaPago"
+                           placeholder="Ej: YAPE123456">
+                </div>
+
+                <!-- OBS -->
+                <div class="mb-3">
+                    <label class="form-label">Observaciones (Opcional)</label>
+                    <textarea class="form-control"
+                              id="observacionPago"
+                              rows="2"
+                              placeholder="Notas del pago..."></textarea>
+                </div>
+
+                <input type="hidden" id="cuotaIdPago">
+
+            </div>
+
+            <!-- FOOTER -->
+            <div class="modal-footer">
+
+                <button class="btn btn-secondary"
+                        data-bs-dismiss="modal">
+                    Cancelar
+                </button>
+
+                <button class="btn btn-success" id="btnGuardarPagoCuota">
+                    <i class="bi bi-check-circle"></i>
+                    Guardar Pago
+                </button>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- SCRIPTS GLOBALES -->
+<div th:replace="~{fragments/layout :: scripts}"></div>
+
+
+<!-- JS MODULO -->
+<script th:src="@{/js/venta.js}">
+</script>
+
+
+</body>
+
+</html>

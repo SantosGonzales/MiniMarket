@@ -1,0 +1,119 @@
+/* ===== DROPDOWN ===== */
+
+.dropdown-menu-dark{
+    background:#2d3440;
+}
+
+.dropdown-item{
+    color:white;
+}
+
+.dropdown-item:hover{
+    background:#3b4352;
+}
+
+
+
+/* ===== TOTAL ===== */
+
+#totalVenta{
+    font-size:32px;
+    font-weight:bold;
+}
+
+/* ===== MODALES ===== */
+
+#modalVenta .modal-dialog{
+    max-width:1000px;
+}
+
+#modalDetalleVenta .modal-dialog{
+    max-width:850px;
+}
+
+/* ===== TARJETAS ===== */
+
+.card.bg-success{
+    border-radius:15px;
+}
+
+/* ===== IMAGEN PRODUCTO ===== */
+
+.img-producto{
+    width:60px;
+    height:60px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 992px){
+
+    #modalVenta .modal-dialog,
+    #modalDetalleVenta .modal-dialog{
+        max-width:95%;
+        margin:auto;
+    }
+
+    #totalVenta{
+        font-size:24px;
+    }
+
+}
+
+@media (max-width:768px){
+
+    .table-responsive{
+        overflow-x:auto;
+    }
+
+    .img-producto{
+        width:50px;
+        height:50px;
+    }
+
+    #totalVenta{
+        font-size:20px;
+    }
+
+}
+
+ /* MODAL SELECCIONAR PRODUCTOS */
+
+ #modalProductos .modal-content{
+     background-color: #232933 !important;
+     color: white !important;
+     border: 1px solid #3b4352 !important;
+ }
+
+ #modalProductos .modal-header,
+ #modalProductos .modal-footer{
+     background-color: #232933 !important;
+     border-color: #3b4352 !important;
+ }
+
+ #modalProductos .modal-body{
+     background-color: #232933 !important;
+     color: white !important;
+ }
+
+ #modalVenta .modal-body{
+     max-height:70vh;
+ }
+
+ /* ===== MODAL DETALLE ===== */
+
+ #modalDetalleVenta .modal-content{
+     background:#232933;
+     border:1px solid #3b4352;
+     color:white;
+ }
+
+ #modalDetalleVenta .modal-header,
+ #modalDetalleVenta .modal-footer{
+     border-color:#3b4352;
+ }
+
+
+

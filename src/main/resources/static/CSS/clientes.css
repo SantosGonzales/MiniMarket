@@ -1,0 +1,70 @@
+/* MODAL */
+
+.modal-content{
+    background: #2d3440;
+    border-radius: 20px;
+    border: none;
+}
+
+.modal-header,
+.modal-footer{
+    border-color: #444;
+}
+
+.modal-title{
+    color: white;
+}
+
+.form-label{
+    color: #d1d5db;
+}
+
+.form-control,
+.form-select{
+    background: #1f242d;
+    border: 1px solid #3d4452;
+    color: white;
+    border-radius: 12px;
+    height: 48px;
+}
+
+.form-control:focus,
+.form-select:focus{
+    background: #1f242d;
+    color: white;
+    border-color: #6c757d;
+    box-shadow: none;
+}
+
+/* PLACEHOLDER */
+
+.form-control::placeholder{
+    color: #9ca3af;
+}
+
+/* OPCIONES SELECT */
+
+.form-select option{
+    background: #1f242d;
+    color: white;
+}
+
+/* TABLA */
+
+.table td,
+.table th{
+    vertical-align: middle;
+}
+
+/* BADGES */
+
+.badge{
+    padding: 8px 12px;
+    font-size: 12px;
+}
+
+/* BOTONES */
+
+.btn-sm{
+    border-radius: 10px;
+}
